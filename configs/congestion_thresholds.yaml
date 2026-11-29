@@ -1,0 +1,35 @@
+# Configurable Threshold-Based Congestion Classification
+# Strictly rule-based using measurable video-derived features.
+# NOT a trained classifier; emits NO fabricated probability scores and uses NO uncalibrated speed.
+
+method: "configurable_threshold_rule"
+is_trained_classifier: false
+emits_probabilities: false
+physical_speed_used: false
+
+# Aggregation logic across the three measurable indicators:
+#   "any" -> High if any indicator >= high threshold; else Moderate if any >= moderate threshold; else Low.
+#   (Rationale: In traffic fundamental diagrams, jammed/heavy traffic exhibits HIGH active vehicle
+#    density & occupancy even when crossing flow drops near zero; using "any" catches both high-flow
+#    congestion buildup and high-density standstill congestion.)
+aggregation_rule: "any"
+
+thresholds:
+  # Virtual-line crossing throughput (vehicles per minute, extrapolated from 2s intervals)
+  volume_per_min:
+    moderate: 25.0
+    high: 55.0
+
+  # Mean simultaneous vehicles visible inside active camera ROI
+  mean_active_vehicles:
+    moderate: 6.0
+    high: 14.0
+
+  # Mean fraction of active ROI pixel area covered by detected bounding boxes [0.0..1.0]
+  mean_bbox_occupancy:
+    moderate: 0.08
+    high: 0.20
+
+documentation_notes:
+  - "Thresholds are configurable per camera corridor and represent an interpretable rule-based heuristic."
+  - "UCSD highway_videos ground-truth labels (light/medium/heavy) reflect human speed-regime perception (free-flow / reduced speed / slow-or-stopped), which differs conceptually from uncalibrated count/occupancy thresholds; empirical alignment is evaluated explicitly in ."

@@ -1,0 +1,91 @@
+project:
+  name: "Roadside Video-Based Traffic Volume Estimation and Short-Term Congestion Forecasting"
+  root: "."
+  seed: 42
+
+paths:
+  raw_ua_detrac: "datasets/raw/ua_detrac"
+  raw_pems: "datasets/raw/pems"
+  raw_highway_videos: "datasets/raw/highway_videos"
+  processed_dir: "datasets/processed"
+  splits_dir: "datasets/splits"
+  weights_dir: "weights"
+  outputs_dir: "outputs"
+  logs_dir: "logs"
+  docs_dir: "docs"
+
+ua_detrac:
+  fps: 25.0
+  image_width: 960
+  image_height: 540
+  classes:
+    0: "car"
+    1: "van"
+    2: "bus"
+    3: "others"
+  split:
+    val_per_weather:
+      sunny: 3
+      cloudy: 3
+      night: 4
+      rainy: 2
+  yolo_export:
+    train_stride: 5
+    val_stride: 5
+    test_stride: 10
+    mask_ignored_regions: true
+    mask_fill_bgr: [114, 114, 114]
+
+counting:
+  default_line_y_ratio: 0.60
+  default_line_x_start_ratio: 0.05
+  default_line_x_end_ratio: 0.95
+  interval_seconds: 2.0
+  min_track_frames: 3
+  perspective_zones:
+    far: [0.0, 0.35]
+    mid: [0.35, 0.68]
+    near: [0.68, 1.0]
+
+video_forecasting:
+  interval_seconds: 2.0
+  lookback_steps: 6
+  horizon_steps: 3
+  min_required_intervals: 6
+  features:
+    - "total_crossings"
+    - "car_crossings"
+    - "van_crossings"
+    - "bus_crossings"
+    - "others_crossings"
+    - "mean_active_vehicles"
+    - "mean_bbox_occupancy"
+    - "dir_down_crossings"
+    - "dir_up_crossings"
+  targets:
+    - "total_crossings"
+    - "mean_active_vehicles"
+
+pems_forecasting:
+  datasets: ["PEMS03", "PEMS04", "PEMS07", "PEMS08"]
+  interval_minutes: 5
+  lookback_steps: 12
+  horizon_steps: 3
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+congestion:
+  method: "configurable_threshold"
+  note: "Rule-based threshold estimation using measured traffic volume and active density; NOT a trained classifier and emits no fabricated probability scores."
+  # Thresholds per 2-second interval (configurable per camera/corridor)
+  thresholds:
+    # Low: volume_per_min < 25 AND mean_active_vehicles < 6 AND occupancy < 0.08
+    # Moderate: between Low and High
+    # High: volume_per_min >= 55 OR mean_active_vehicles >= 14 OR occupancy >= 0.20
+    moderate_volume_per_min: 25.0
+    high_volume_per_min: 55.0
+    moderate_active_vehicles: 6.0
+    high_active_vehicles: 14.0
+    moderate_bbox_occupancy: 0.08
+    high_bbox_occupancy: 0.20

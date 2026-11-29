@@ -1,0 +1,71 @@
+# Configurable Detection, Tracking, Virtual-Line Counting & Oblique Perspective Settings
+detector:
+  default_model_id: "o2_baseline_yolov8s"
+  checkpoints:
+    o2_baseline_yolov8s: "weights/detector/o2_baseline_yolov8s_best.pt"
+    o3_adverse_yolov8s: "weights/detector/o3_adverse_yolov8s_best.pt"
+  expected_classes:
+    0: "car"
+    1: "van"
+    2: "bus"
+    3: "others"
+  imgsz: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  half_precision: true
+
+tracking:
+  default_tracker: "botsort"
+  supported_trackers:
+    bytetrack: "bytetrack.yaml"
+    botsort: "botsort.yaml"
+  min_track_hits: 2
+  max_track_age_frames: 45
+  class_vote_window: 10
+
+counting:
+  # Default full-frame normalized virtual counting line (0.0..1.0 covers complete usable frame width)
+  default_orientation: "auto" # "auto" | "horizontal" | "vertical"
+  default_line:
+    x1_ratio: 0.0
+    y1_ratio: 0.60
+    x2_ratio: 1.0
+    y2_ratio: 0.60
+    direction_pos_label: "down"
+    direction_neg_label: "up"
+  # Hysteresis half-band (in pixels) around the line to prevent jitter double-counting
+  line_hysteresis_px: 6.0
+  # Allow a track ID to be counted only once total (true) or once per travel direction (false)
+  single_count_per_track: true
+  interval_seconds: 2.0
+
+perspective:
+  # Position-dependent oblique perspective depth bands (normalized y ranges)
+  zones:
+    far: [0.0, 0.35]
+    mid: [0.35, 0.68]
+    near: [0.68, 1.0]
+  # Optional normalized ROI polygon (empty = full non-ignored frame)
+  default_roi_polygon: []
+  # Camera-specific overrides (counting line / ROI / calibration)
+  camera_overrides:
+    ucsd_i5_southbound:
+      skip_first_frame: true
+      line:
+        x1_ratio: 0.15
+        y1_ratio: 0.62
+        x2_ratio: 0.90
+        y2_ratio: 0.62
+        direction_pos_label: "southbound_approaching"
+        direction_neg_label: "northbound_receding"
+  # Homography calibration (null = uncalibrated; NO physical speed/distance claims permitted)
+  homography_calibration_path: null
+  limitations_note: "No physical camera homography calibration matrix is supplied for UA-DETRAC or UCSD highway clips; all areas, coordinates, and zone metrics are reported strictly in image-plane pixel/normalized units and physical speed (km/h) is intentionally not estimated."
+
+video_output:
+  preferred_codecs: ["H264", "mp4v"]
+  draw_perspective_zones: true
+  draw_counting_line: true
+  draw_hud: true
+  draw_track_trails: true
+  trail_length: 15

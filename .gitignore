@@ -1,0 +1,38 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.local
+frontend/.env
+frontend/.env.local
+
+# Raw & processed datasets (download/prepare locally)
+datasets/raw/
+datasets/processed/
+
+# Runtime outputs & logs
+outputs/*
+!outputs/.gitkeep
+logs/
+
+# Training intermediates & backups (keep only the 7 inference checkpoints under weights/)
+weights/**/backups/
+weights/**/pretrained/
+weights/**/*_last.pt
+configs/.ultralytics/
+
+# Frontend dependencies & builds
+frontend/node_modules/
+frontend/dist/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

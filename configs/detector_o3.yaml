@@ -1,0 +1,51 @@
+# O3 Adverse-Condition Candidate Configuration (GPU/CPU)
+experiment_id: "o3_adverse_yolov8s"
+description: "Stage-2 adverse-condition fine-tuned YOLOv8s initialized from preserved O2 baseline checkpoint, trained with 2x night/rainy oversampling, occlusion random erasing (0.35), mixup (0.10), and expanded photometric jitter, paired with luminance-gated LAB-CLAHE + gamma inference."
+pretrained_init: "weights/detector/o2_baseline_yolov8s_best.pt"
+data_yaml: "configs/ua_detrac_o3.yaml"
+
+training:
+  epochs: 8
+  patience: 4
+  imgsz: 640
+  batch: 12
+  nbs: 48
+  optimizer: "AdamW"
+  lr0: 0.0003
+  lrf: 0.01
+  weight_decay: 0.0005
+  cos_lr: true
+  amp: true
+  cache: false
+  workers: 4
+  seed: 42
+  deterministic: true
+  device: 0
+  save_period: 2
+  project: "outputs/training/detector"
+  name: "o3_yolov8s_adverse"
+  oversample_adverse_train: true
+  adverse_weather_weight: 2
+
+augmentation:
+  hsv_h: 0.02
+  hsv_s: 0.6
+  hsv_v: 0.55
+  degrees: 0.0
+  translate: 0.12
+  scale: 0.45
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.1
+  erasing: 0.35
+  close_mosaic: 2
+
+inference:
+  conf: 0.25
+  iou: 0.45
+  tracker: "botsort.yaml"
+  adaptive_enhancement: true
+  low_light_luma_threshold: 85.0
+  clahe_clip_limit: 2.2
+  clahe_tile_grid: [8, 8]
+  gamma_dark: 1.35

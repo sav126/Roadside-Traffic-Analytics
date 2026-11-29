@@ -1,0 +1,44 @@
+# O2 Baseline Detector Configuration (GPU/CPU)
+experiment_id: "o2_baseline_yolov8s"
+description: "YOLOv8s initialized from COCO pretrained weights, fine-tuned on UA-DETRAC 4 classes with ignored-region masking."
+pretrained_init: "yolov8s.pt"
+data_yaml: "configs/ua_detrac.yaml"
+
+training:
+      epochs: 30
+  patience: 6
+  imgsz: 640
+  batch: 12
+  nbs: 48
+  optimizer: "AdamW"
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  cos_lr: true
+  amp: true
+  cache: false
+  workers: 4
+  seed: 42
+  deterministic: true
+  device: 0
+  save_period: 5
+  project: "outputs/training/detector"
+  name: "o2_yolov8s_baseline"
+
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.4
+  hsv_v: 0.3
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.3
+  fliplr: 0.5
+  mosaic: 0.8
+  erasing: 0.0
+  close_mosaic: 8
+
+inference:
+  conf: 0.25
+  iou: 0.45
+  tracker: "bytetrack.yaml"
+  adaptive_enhancement: false

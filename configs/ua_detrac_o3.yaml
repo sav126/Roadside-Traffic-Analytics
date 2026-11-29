@@ -1,0 +1,10 @@
+path: datasets/processed/ua_detrac_yolo
+train: o3_train_list.txt
+val: images/val
+test: images/test
+nc: 4
+names:
+  0: car
+  1: van
+  2: bus
+  3: others

@@ -1,0 +1,4 @@
+# Git LFS tracking is configured for all PyTorch model checkpoints (*.pt).
+# Maintainers MUST run `git lfs install` before adding/committing checkpoints.
+# Users cloning this repository MUST have Git LFS installed (`git lfs install` before `git clone`, or run `git lfs pull`).
+*.pt filter=lfs diff=lfs merge=lfs -text

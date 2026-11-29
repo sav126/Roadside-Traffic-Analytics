@@ -1,0 +1,32 @@
+# Forecasting Hyperparameter Configurations (Video-Derived LSTM & Separate PEMS LSTM)
+video_lstm:
+  model_name: "VideoTrafficLSTM"
+  input_dir: "datasets/processed/video_timeseries"
+  checkpoint_path: "weights/forecasting/video_lstm_best.pt"
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  batch_size: 16
+  epochs: 40
+  patience: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: "mse"
+  seed: 42
+
+pems_lstm:
+  model_name: "PEMSTrafficLSTM"
+  input_dir: "datasets/processed/pems"
+  checkpoint_dir: "weights/forecasting/pems"
+  datasets: ["PEMS08", "PEMS04", "PEMS03", "PEMS07"]
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  batch_size: 32
+  epochs: 30
+  patience: 6
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: "mse"
+  seed: 42
+  max_sensors_per_batch_sample: 64

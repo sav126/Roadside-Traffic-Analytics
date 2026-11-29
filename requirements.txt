@@ -1,0 +1,23 @@
+# Core ML & Computer Vision
+# Install PyTorch FIRST (choose CUDA for NVIDIA GPU acceleration, or CPU-only):
+#   CUDA 12.4: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   CPU-only:  pip install torch torchvision
+# Then install the remaining packages below with: pip install -r requirements.txt
+ultralytics>=8.3.0
+lapx>=0.5.9
+opencv-python>=4.10.0
+numpy>=1.26.0
+scipy>=1.13.0
+matplotlib>=3.9.0
+PyYAML>=6.0.1
+psutil>=6.0.0
+
+# Backend Web API
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.9.0
+
+# Testing
+pytest>=8.3.0
+httpx>=0.27.0

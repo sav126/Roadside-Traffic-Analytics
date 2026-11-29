@@ -1,0 +1,1079 @@
+{
+  "seed": 42,
+  "dataset": "UA-DETRAC",
+  "split_policy": "Sequence-level stratified split (48 Train / 12 Val from DETRAC-Train; 40 untouched DETRAC-Test)",
+  "leakage_verified": true,
+  "splits": {
+    "train": {
+      "num_sequences": 48,
+      "sequences": [
+        "MVI_20011",
+        "MVI_20012",
+        "MVI_20032",
+        "MVI_20034",
+        "MVI_20035",
+        "MVI_20051",
+        "MVI_20052",
+        "MVI_20061",
+        "MVI_20062",
+        "MVI_20064",
+        "MVI_20065",
+        "MVI_39761",
+        "MVI_39771",
+        "MVI_39801",
+        "MVI_39811",
+        "MVI_39851",
+        "MVI_39861",
+        "MVI_39931",
+        "MVI_40131",
+        "MVI_40141",
+        "MVI_40152",
+        "MVI_40162",
+        "MVI_40171",
+        "MVI_40172",
+        "MVI_40181",
+        "MVI_40191",
+        "MVI_40192",
+        "MVI_40201",
+        "MVI_40204",
+        "MVI_40213",
+        "MVI_40241",
+        "MVI_40243",
+        "MVI_40244",
+        "MVI_40732",
+        "MVI_40752",
+        "MVI_40871",
+        "MVI_40962",
+        "MVI_40981",
+        "MVI_40991",
+        "MVI_40992",
+        "MVI_41063",
+        "MVI_63521",
+        "MVI_63525",
+        "MVI_63544",
+        "MVI_63553",
+        "MVI_63554",
+        "MVI_63561",
+        "MVI_63562"
+      ],
+      "weather_counts": {
+        "sunny": 12,
+        "night": 12,
+        "cloudy": 16,
+        "rainy": 8
+      },
+      "camera_state_counts": {
+        "unstable": 30,
+        "stable": 18
+      },
+      "annotated_frames": 65327,
+      "total_boxes": 507380,
+      "class_counts": {
+        "car": 431098,
+        "van": 47376,
+        "others": 2882,
+        "bus": 26024
+      }
+    },
+    "val": {
+      "num_sequences": 12,
+      "sequences": [
+        "MVI_20033",
+        "MVI_20063",
+        "MVI_39781",
+        "MVI_39821",
+        "MVI_40161",
+        "MVI_40211",
+        "MVI_40212",
+        "MVI_40751",
+        "MVI_40963",
+        "MVI_41073",
+        "MVI_63552",
+        "MVI_63563"
+      ],
+      "weather_counts": {
+        "sunny": 3,
+        "night": 4,
+        "cloudy": 3,
+        "rainy": 2
+      },
+      "camera_state_counts": {
+        "unstable": 8,
+        "stable": 4
+      },
+      "annotated_frames": 16758,
+      "total_boxes": 90901,
+      "class_counts": {
+        "car": 72755,
+        "van": 9675,
+        "bus": 7627,
+        "others": 844
+      }
+    },
+    "test": {
+      "num_sequences": 40,
+      "sequences": [
+        "MVI_39031",
+        "MVI_39051",
+        "MVI_39211",
+        "MVI_39271",
+        "MVI_39311",
+        "MVI_39361",
+        "MVI_39371",
+        "MVI_39401",
+        "MVI_39501",
+        "MVI_39511",
+        "MVI_40701",
+        "MVI_40711",
+        "MVI_40712",
+        "MVI_40714",
+        "MVI_40742",
+        "MVI_40743",
+        "MVI_40761",
+        "MVI_40762",
+        "MVI_40763",
+        "MVI_40771",
+        "MVI_40772",
+        "MVI_40773",
+        "MVI_40774",
+        "MVI_40775",
+        "MVI_40792",
+        "MVI_40793",
+        "MVI_40851",
+        "MVI_40852",
+        "MVI_40853",
+        "MVI_40854",
+        "MVI_40855",
+        "MVI_40863",
+        "MVI_40864",
+        "MVI_40891",
+        "MVI_40892",
+        "MVI_40901",
+        "MVI_40902",
+        "MVI_40903",
+        "MVI_40904",
+        "MVI_40905"
+      ],
+      "weather_counts": {
+        "sunny": 8,
+        "cloudy": 11,
+        "night": 12,
+        "rainy": 9
+      },
+      "camera_state_counts": {
+        "unstable": 9,
+        "stable": 31
+      },
+      "annotated_frames": 56167,
+      "total_boxes": 675774,
+      "class_counts": {
+        "car": 548555,
+        "van": 38519,
+        "bus": 71785,
+        "others": 16915
+      }
+    }
+  },
+  "sequence_metadata": {
+    "MVI_20011": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 664,
+      "ignored_regions_count": 7,
+      "img_dir_exists": true
+    },
+    "MVI_20012": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 936,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_20032": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 437,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_20033": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 784,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_20034": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 800,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_20035": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 800,
+      "ignored_regions_count": 7,
+      "img_dir_exists": true
+    },
+    "MVI_20051": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 906,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_20052": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 694,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_20061": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 800,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_20062": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 800,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_20063": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 800,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_20064": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 800,
+      "ignored_regions_count": 9,
+      "img_dir_exists": true
+    },
+    "MVI_20065": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 1200,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_39031": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 1470,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_39051": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "stable",
+      "annotated_frames": 1051,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_39211": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "stable",
+      "annotated_frames": 1566,
+      "ignored_regions_count": 1,
+      "img_dir_exists": true
+    },
+    "MVI_39271": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "stable",
+      "annotated_frames": 1566,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_39311": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 1505,
+      "ignored_regions_count": 7,
+      "img_dir_exists": true
+    },
+    "MVI_39361": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 2030,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_39371": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "stable",
+      "annotated_frames": 1390,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_39401": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "sunny",
+      "camera_state": "unstable",
+      "annotated_frames": 1385,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_39501": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 540,
+      "ignored_regions_count": 10,
+      "img_dir_exists": true
+    },
+    "MVI_39511": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 380,
+      "ignored_regions_count": 8,
+      "img_dir_exists": true
+    },
+    "MVI_39761": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1323,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_39771": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 570,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_39781": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1861,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_39801": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 885,
+      "ignored_regions_count": 7,
+      "img_dir_exists": true
+    },
+    "MVI_39811": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 500,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_39821": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 880,
+      "ignored_regions_count": 10,
+      "img_dir_exists": true
+    },
+    "MVI_39851": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 1286,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_39861": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 745,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_39931": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1082,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40131": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1645,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_40141": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1600,
+      "ignored_regions_count": 7,
+      "img_dir_exists": true
+    },
+    "MVI_40152": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1746,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_40161": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1490,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40162": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1726,
+      "ignored_regions_count": 8,
+      "img_dir_exists": true
+    },
+    "MVI_40171": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1150,
+      "ignored_regions_count": 1,
+      "img_dir_exists": true
+    },
+    "MVI_40172": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 2635,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40181": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1700,
+      "ignored_regions_count": 0,
+      "img_dir_exists": true
+    },
+    "MVI_40191": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 2495,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40192": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 2195,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40201": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 925,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40204": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1225,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40211": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1923,
+      "ignored_regions_count": 0,
+      "img_dir_exists": true
+    },
+    "MVI_40212": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1690,
+      "ignored_regions_count": 0,
+      "img_dir_exists": true
+    },
+    "MVI_40213": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "unstable",
+      "annotated_frames": 1782,
+      "ignored_regions_count": 0,
+      "img_dir_exists": true
+    },
+    "MVI_40241": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 2320,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40243": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1265,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40244": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1345,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_40701": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1130,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40711": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1030,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40712": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 2400,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40714": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1180,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40732": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 2120,
+      "ignored_regions_count": 0,
+      "img_dir_exists": true
+    },
+    "MVI_40742": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1655,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40743": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1629,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_40751": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1145,
+      "ignored_regions_count": 1,
+      "img_dir_exists": true
+    },
+    "MVI_40752": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 2025,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40761": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 2030,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40762": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 1825,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40763": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 1741,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40771": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 1720,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40772": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1200,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40773": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 985,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40774": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 950,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_40775": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 975,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_40792": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1810,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_40793": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1959,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40851": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1140,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40852": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1150,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40853": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1590,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40854": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1195,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40855": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "cloudy",
+      "camera_state": "stable",
+      "annotated_frames": 1090,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40863": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1670,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40864": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1515,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40871": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1720,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40891": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1545,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40892": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1790,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40901": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1335,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40902": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1005,
+      "ignored_regions_count": 6,
+      "img_dir_exists": true
+    },
+    "MVI_40903": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1060,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40904": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1270,
+      "ignored_regions_count": 8,
+      "img_dir_exists": true
+    },
+    "MVI_40905": {
+      "split": "test",
+      "official_split": "DETRAC-Test",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 1710,
+      "ignored_regions_count": 7,
+      "img_dir_exists": true
+    },
+    "MVI_40962": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1875,
+      "ignored_regions_count": 5,
+      "img_dir_exists": true
+    },
+    "MVI_40963": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1820,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40981": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 1995,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_40991": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "unstable",
+      "annotated_frames": 1667,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_40992": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "night",
+      "camera_state": "stable",
+      "annotated_frames": 2122,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_41063": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "stable",
+      "annotated_frames": 1505,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_41073": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "sunny",
+      "camera_state": "stable",
+      "annotated_frames": 1825,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_63521": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 2055,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_63525": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 985,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_63544": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "stable",
+      "annotated_frames": 956,
+      "ignored_regions_count": 9,
+      "img_dir_exists": true
+    },
+    "MVI_63552": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1150,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_63553": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1405,
+      "ignored_regions_count": 2,
+      "img_dir_exists": true
+    },
+    "MVI_63554": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1445,
+      "ignored_regions_count": 1,
+      "img_dir_exists": true
+    },
+    "MVI_63561": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1285,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    },
+    "MVI_63562": {
+      "split": "train",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1185,
+      "ignored_regions_count": 4,
+      "img_dir_exists": true
+    },
+    "MVI_63563": {
+      "split": "val",
+      "official_split": "DETRAC-Train",
+      "weather": "rainy",
+      "camera_state": "unstable",
+      "annotated_frames": 1390,
+      "ignored_regions_count": 3,
+      "img_dir_exists": true
+    }
+  }
+}
