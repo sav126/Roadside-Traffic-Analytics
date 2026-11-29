@@ -238,4 +238,3 @@ This project's training pipelines and pretrained project checkpoints rely on pub
 - **Caltrans PEMS (`PEMS03`, `PEMS04`, `PEMS07`, `PEMS08`):** California Department of Transportation Performance Measurement System freeway loop-detector benchmarks.
 - **UCSD Highway Traffic Video Dataset:** Chan & Vasconcelos, *Probabilistic Kernels for the Classification of Auto-Regressive Visual Processes* (CVPR 2005).
 
-Please consult each dataset's original license and terms of use before downloading or training on them.
