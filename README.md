@@ -221,16 +221,6 @@ npm run build
 
 ---
 
-## Known Limitations
-
-- **No Calibrated Physical Speed:** Physical vehicle speed (`km/h`) and metric distances are intentionally **not** estimated because roadside CCTV clips lack camera calibration / homography matrices.
-- **Vehicle Taxonomy & Motorcycles:** The bundled detectors were trained on UA-DETRAC's four annotated vehicle classes (`car`, `van`, `bus`, `others`), which do not include a dedicated motorcycle/two-wheeler class. Small distant objects (`< 32×32 px`) have lower recall than medium/large vehicles and are not relabeled as motorcycles.
-- **Video vs. Multi-Minute Forecasting Horizons:** Short roadside video clips only support near-term second-level projections (`+2s`, `+4s`, `+6s`). Multi-minute (`+5`, `+10`, `+15 min`) forecasting is provided strictly via the separate highway loop-sensor (`PEMS`) models and requires multi-hour continuous observation history.
-- **Congestion Classification:** Congestion states (`Low`, `Moderate`, `High`) use transparent, configurable volume/density/occupancy thresholds rather than a supervised speed-regime classifier and do not emit probabilistic confidence scores.
-- **Research / Demonstration Scope:** Performance varies across camera angles, lighting, weather, occlusion, and video compression; validate thoroughly before any operational deployment.
-
----
-
 ## Dataset Acknowledgements & Licensing
 
 This project's training pipelines and pretrained project checkpoints rely on publicly available academic traffic datasets (not redistributed in this repository):
