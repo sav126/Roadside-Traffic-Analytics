@@ -94,8 +94,8 @@ This repository tracks all seven `.pt` model checkpoints using **Git LFS** (`.gi
 
 ```bash
 git lfs install
-git clone <your-repository-url>
-cd <repository-folder>
+git clone <Roadside-Traffic-Analytics>
+cd <Roadside-Traffic-Analytics>
 ```
 
 If you cloned before installing Git LFS (so `.pt` files under `weights/` appear as tiny pointer files), install Git LFS and run:
